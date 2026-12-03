@@ -1,0 +1,5 @@
+a.out
+libft.a
+test.c
+*.o
+main.c
