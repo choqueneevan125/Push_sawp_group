@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 02:35:21 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 05:36:53 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 22:07:40 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,10 @@ int	main(int ac, char **av)
 	if (!split)
 		return (1);
 	if (fill_stack(&data, split))
-		return (1);
+	{
+		free(data.tab_number);
+		free_stack(&data.stack_a);
+	}
 	free(data.tab_number);
 	free_stack(&data.stack_a);
 	return (0);
