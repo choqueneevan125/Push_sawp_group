@@ -5,7 +5,9 @@ LIBFT = libft/libft.a
 INCLUDES = -Iinclude -Ilibft
 SRC = src/swap.c \
 	  src/rotate.c \
-	  src/push.c
+	  src/push.c \
+	  src/reverse_rotate.c \
+	  src/main.c
 
 OBJS = $(SRC:.c=.o)
 
