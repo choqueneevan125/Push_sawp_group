@@ -13,7 +13,8 @@ SRC = src/swap.c \
 	  src/clean.c \
 	  src/fill_stack.c \
 	  src/bubble.c \
-	  src/main.c
+	  src/main.c \
+	  src/adaptive.c
 
 OBJS = $(SRC:.c=.o)
 

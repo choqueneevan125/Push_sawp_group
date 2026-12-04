@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 02:35:21 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 22:46:06 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 23:35:16 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,11 +32,7 @@ static int	init_all(int ac, char **av, t_push_swap *data, t_operation *op)
 	if (!split)
 		return (1);
 	if (fill_stack(data, split))
-	{
-		free(data->tab_number);
-		free_stack(&data->stack_a);
 		return (1);
-	}
 	return (0);
 }
 
@@ -47,7 +43,13 @@ int	main(int ac, char **av)
 	int			res;
 
 	res = init_all(ac, av, &data, &op);
+	if (!res)
+	{
+		adaptive(&data);
+		algo(&data);
+	}
 	free(data.tab_number);
 	free_stack(&data.stack_a);
+	free_stack(&data.stack_b);
 	return (res);
 }

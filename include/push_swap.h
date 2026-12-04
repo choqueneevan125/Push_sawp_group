@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: klenesle <klenesle@student.42lehavre.fr    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 22:37:17 by evanchoq          #+#    #+#             */
-/*   Updated: 2026/12/04 22:53:25 by klenesle         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
+/*   Updated: 2026/12/04 23:39:44 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,14 @@ typedef struct s_operation
 	int	total;
 }	t_operation;
 
+typedef enum e_adaptive
+{
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	ADAPTIVE
+}	t_adaptive;
+
 typedef struct s_push_swap
 {
 	t_list		*stack_a;
@@ -39,6 +47,7 @@ typedef struct s_push_swap
 	int			*tab_number;
 	double		disorder;
 	int			size;
+	t_adaptive	adaptive;
 }	t_push_swap;
 
 void	sa(t_push_swap *data);
@@ -64,5 +73,7 @@ int		fill_stack(t_push_swap *data, char **src);
 void	del(void *content);
 void	free_stack(t_list **data);
 void	bubble_sort(t_push_swap *data);
+void	adaptive(t_push_swap *data);
+void	algo(t_push_swap *data);
 
 #endif
