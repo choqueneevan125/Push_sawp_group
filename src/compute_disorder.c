@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   compute_disorder.c                                :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/04 02:40:44 by username         #+#    #+#              */
-/*   Updated: 2026/12/04 03:10:50 by username        ###   ########.fr        */
+/*   Created: 2026/12/04 02:40:44 by evanchoq         #+#    #+#              */
+/*   Updated: 2026/12/04 03:26:18 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 

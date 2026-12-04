@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 02:03:26 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 03:44:44 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ typedef struct s_push_swap
 	t_list		*stack_a;
 	t_list		*stack_b;
 	t_operation	*operation;
+	int			*tab_number;
 }	t_push_swap;
 
 void	sa(t_push_swap *data);
@@ -49,5 +50,7 @@ void	rr(t_push_swap *data);
 void	rra(t_push_swap *data);
 void	rrb(t_push_swap *data);
 void	rrr(t_push_swap *data);
+double	compute_disorder(int *tab, int size);
+void	free_split(char **src, int size);
 
 #endif
