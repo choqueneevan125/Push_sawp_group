@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/03 23:51:55 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 00:51:11 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,9 @@ typedef struct s_operation
 	int	ss;
 	int	pa;
 	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
 	int	total;
 }	t_operation;
 
@@ -31,5 +34,14 @@ typedef struct s_push_swap
 	t_list		*stack_b;
 	t_operation	*operation;
 }	t_push_swap;
+
+void	sa(t_push_swap *data);
+void	sb(t_push_swap *data);
+void	ss(t_push_swap *data);
+void	pa(t_push_swap *data);
+void	pb(t_push_swap *data);
+void	ra(t_push_swap *data);
+void	rb(t_push_swap *data);
+void	rr(t_push_swap *data);
 
 #endif

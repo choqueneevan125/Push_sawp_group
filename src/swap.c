@@ -6,13 +6,13 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:36:49 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/03 23:52:45 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/03 23:57:45 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap(t_list *stack)
+static void	swap(t_list *stack)
 {
 	void	*content;
 
