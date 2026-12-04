@@ -6,13 +6,13 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 03:17:55 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 03:47:16 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 04:32:11 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-char	*arg_join(int ac, char **av)
+static char	*arg_join(int ac, char **av)
 {
 	int		i;
 	char	*res;
@@ -35,7 +35,7 @@ char	*arg_join(int ac, char **av)
 	return (res);
 }
 
-char	**arg_split(char *src)
+static char	**arg_split(char *src)
 {
 	char	**res;
 
@@ -43,4 +43,31 @@ char	**arg_split(char *src)
 	if (!res)
 		return (NULL);
 	return (res);
+}
+
+int	*split_to_int(char **src)
+{
+	int		i;
+	int		*tab;
+	long	nb;
+
+	i = 0;
+	while (src[i] != NULL)
+	{
+		i++;
+	}
+	tab = malloc(sizeof(*tab) * (i));
+	if (!tab)
+		return (NULL);
+	i = 0;
+	while (src[i])
+	{
+		nb = atol(src[i]);
+		if (nb > 2147483647 || nb < -2147483648)
+			return (free(tab), free_split(src, i), NULL);
+		tab[i] = nb;
+		i++;
+	}
+	free_split(src, i);
+	return (tab);
 }

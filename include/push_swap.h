@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 03:44:44 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 04:32:24 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,5 +52,7 @@ void	rrb(t_push_swap *data);
 void	rrr(t_push_swap *data);
 double	compute_disorder(int *tab, int size);
 void	free_split(char **src, int size);
+long	ft_atol(const char *nptr);
+int		*split_to_int(char **src);
 
 #endif
