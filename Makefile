@@ -11,7 +11,8 @@ SRC = src/swap.c \
 	  src/ft_atol.c \
 	  src/args_number.c \
 	  src/compute_disorder.c \
-	  src/clean.c
+	  src/clean.c \
+	  src/fill_stack.c
 
 OBJS = $(SRC:.c=.o)
 

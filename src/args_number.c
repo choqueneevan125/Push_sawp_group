@@ -6,13 +6,13 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 03:17:55 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 04:32:11 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 05:36:17 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static char	*arg_join(int ac, char **av)
+char	*arg_join(int ac, char **av)
 {
 	int		i;
 	char	*res;
@@ -25,9 +25,11 @@ static char	*arg_join(int ac, char **av)
 	while (i < ac)
 	{
 		tmp = ft_strjoin(res, " ");
+		free(res);
 		if (!tmp)
 			return (NULL);
 		res = ft_strjoin(tmp, av[i]);
+		free(tmp);
 		if (!res)
 			return (NULL);
 		i++;
@@ -35,13 +37,14 @@ static char	*arg_join(int ac, char **av)
 	return (res);
 }
 
-static char	**arg_split(char *src)
+char	**arg_split(char *src)
 {
 	char	**res;
 
 	res = ft_split(src, ' ');
 	if (!res)
 		return (NULL);
+	free(src);
 	return (res);
 }
 
@@ -58,7 +61,7 @@ int	*split_to_int(char **src)
 	}
 	tab = malloc(sizeof(*tab) * (i));
 	if (!tab)
-		return (NULL);
+		return (free_split(src, i), NULL);
 	i = 0;
 	while (src[i])
 	{
@@ -70,4 +73,20 @@ int	*split_to_int(char **src)
 	}
 	free_split(src, i);
 	return (tab);
+}
+
+int	stock_tab(t_push_swap *data, char **src)
+{
+	int	i;
+
+	if (!data)
+		return (1);
+	i = 0;
+	while (src[i])
+		i++;
+	data->size = i;
+	data->tab_number = split_to_int(src);
+	if (!data->tab_number)
+		return (1);
+	return (0);
 }

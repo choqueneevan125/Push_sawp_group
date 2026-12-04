@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 03:42:34 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 03:44:31 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 05:34:15 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,14 @@ void	free_split(char **src, int size)
 		i++;
 	}
 	free(src);
+}
+
+void	free_stack(t_list **data)
+{
+	ft_lstclear(data, del);
+}
+
+void	del(void *content)
+{
+	(void) content;
 }
