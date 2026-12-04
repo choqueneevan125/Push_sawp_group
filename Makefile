@@ -14,7 +14,8 @@ SRC = src/swap.c \
 	  src/fill_stack.c \
 	  src/bubble.c \
 	  src/main.c \
-	  src/adaptive.c
+	  src/adaptive.c \
+	  src/special.c
 
 OBJS = $(SRC:.c=.o)
 
