@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 05:34:57 by evanchoq        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: klenesle <klenesle@student.42lehavre.fr    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 22:37:17 by evanchoq          #+#    #+#             */
+/*   Updated: 2026/12/04 22:53:25 by klenesle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,6 @@ char	*arg_join(int ac, char **av);
 int		fill_stack(t_push_swap *data, char **src);
 void	del(void *content);
 void	free_stack(t_list **data);
+void	bubble_sort(t_push_swap *data);
 
 #endif

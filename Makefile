@@ -7,12 +7,13 @@ SRC = src/swap.c \
 	  src/rotate.c \
 	  src/push.c \
 	  src/reverse_rotate.c \
-	  src/main.c \
 	  src/ft_atol.c \
 	  src/args_number.c \
 	  src/compute_disorder.c \
 	  src/clean.c \
-	  src/fill_stack.c
+	  src/fill_stack.c \
+	  src/bubble.c \
+	  src/main.c
 
 OBJS = $(SRC:.c=.o)
 
