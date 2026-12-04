@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 00:51:11 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 02:03:26 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,9 @@ typedef struct s_operation
 	int	ra;
 	int	rb;
 	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
 	int	total;
 }	t_operation;
 
@@ -43,5 +46,8 @@ void	pb(t_push_swap *data);
 void	ra(t_push_swap *data);
 void	rb(t_push_swap *data);
 void	rr(t_push_swap *data);
+void	rra(t_push_swap *data);
+void	rrb(t_push_swap *data);
+void	rrr(t_push_swap *data);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 23:57:10 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 00:56:15 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/04 01:51:18 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	rotate(t_list **stack)
 	t_list	*head;
 	t_list	*last;
 
-	if (!stack || !(*stack)->next)
+	if (!*stack || !(*stack)->next)
 		return ;
 	head = *stack;
 	last = ft_lstlast(*stack);
