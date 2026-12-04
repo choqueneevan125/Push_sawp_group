@@ -1,6 +1,6 @@
 NAME = push_swap
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+FLAGS = -Wall -Wextra -Werror
 LIBFT = libft/libft.a
 INCLUDES = -Iinclude -Ilibft
 SRC = src/swap.c \
