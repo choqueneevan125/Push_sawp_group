@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 23:18:16 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/05 00:18:47 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/05 00:34:08 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	adaptive(t_push_swap *data)
 
 void	algo(t_push_swap *data)
 {
-	if (data->size > 2)
+	if (data->size > 3)
 	{
 		if (data->adaptive == SIMPLE)
 			bubble_sort(data);
@@ -34,5 +34,10 @@ void	algo(t_push_swap *data)
 			bubble_sort(data);
 	}
 	else
-		sort_two(data);
+	{
+		if (data->size == 2)
+			sort_two(data);
+		if (data->size == 3)
+			sort_three(data);
+	}
 }
