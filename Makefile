@@ -2,6 +2,7 @@ NAME = push_swap
 CC = cc
 FLAGS = -Wall -Wextra -Werror
 LIBFT = libft/libft.a
+FT_PRINTF = ft_printf/libftprintf.a
 INCLUDES = -Iinclude -Ilibft
 SRC = src/swap.c \
 	  src/rotate.c \
@@ -15,14 +16,15 @@ SRC = src/swap.c \
 	  src/bubble.c \
 	  src/main.c \
 	  src/adaptive.c \
-	  src/special.c
+	  src/special.c \
+	  src/bench.c
 
 OBJS = $(SRC:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(LIBFT) $(OBJS)
-	$(CC) $(FLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+$(NAME): $(LIBFT) $(FT_PRINTF) $(OBJS)
+	$(CC) $(FLAGS) $(OBJS) $(LIBFT) $(FT_PRINTF) -o $(NAME)
 
 %.o: %.c include/push_swap.h
 	$(CC) $(FLAGS) $(INCLUDES) -c $< -o $@
@@ -30,14 +32,19 @@ $(NAME): $(LIBFT) $(OBJS)
 $(LIBFT):
 	$(MAKE) -C libft/
 
+$(FT_PRINTF):
+	$(MAKE) -C ft_printf/
+
 clean:
 	rm -f $(OBJS)
 	$(MAKE) -C libft clean
+	$(MAKE) -C ft_printf clean
 
 fclean:
 	rm -f $(NAME)
 	rm -f $(OBJS)
 	$(MAKE) -C libft fclean
+	$(MAKE) -C ft_printf fclean
 
 re: fclean all
 

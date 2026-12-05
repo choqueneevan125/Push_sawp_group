@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 02:35:21 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 23:35:16 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/05 04:35:05 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,14 @@ int	main(int ac, char **av)
 	int			res;
 
 	res = init_all(ac, av, &data, &op);
+	data.strategie = ADAPTIVE;
 	if (!res)
 	{
-		adaptive(&data);
+		if (data.strategie == ADAPTIVE)
+			adaptive(&data);
 		algo(&data);
 	}
+	print_bench(&data);
 	free(data.tab_number);
 	free_stack(&data.stack_a);
 	free_stack(&data.stack_b);

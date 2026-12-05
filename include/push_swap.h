@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/05 03:51:19 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/05 04:34:47 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 
 # include "libft.h"
+# include "../ft_printf/ft_printf.h"
 
 typedef struct s_operation
 {
@@ -31,13 +32,13 @@ typedef struct s_operation
 	int	total;
 }	t_operation;
 
-typedef enum e_adaptive
+typedef enum e_strategie
 {
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
 	ADAPTIVE
-}	t_adaptive;
+}	t_strategie;
 
 typedef struct s_push_swap
 {
@@ -47,7 +48,7 @@ typedef struct s_push_swap
 	int			*tab_number;
 	double		disorder;
 	int			size;
-	t_adaptive	adaptive;
+	t_strategie	strategie;
 }	t_push_swap;
 
 void	sa(t_push_swap *data);
@@ -79,5 +80,6 @@ void	sort_two(t_push_swap *data);
 void	sort_three(t_push_swap *data);
 void	sort_five(t_push_swap *data);
 void	sort_four(t_push_swap *data);
+void	print_bench(t_push_swap *data);
 
 #endif
