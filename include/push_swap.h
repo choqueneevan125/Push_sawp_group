@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/05 04:34:47 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/05 05:36:09 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ typedef struct s_push_swap
 	double		disorder;
 	int			size;
 	t_strategie	strategie;
+	int			bench_enable;
 }	t_push_swap;
 
 void	sa(t_push_swap *data);
