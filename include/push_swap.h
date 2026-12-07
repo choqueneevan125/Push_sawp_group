@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/05 05:36:09 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/07 21:49:16 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ char	**arg_split(char *src);
 char	*arg_join(int ac, char **av);
 int		fill_stack(t_push_swap *data, char **src);
 void	del(void *content);
-void	free_stack(t_list **data);
+void	free_all(t_push_swap *data);
 void	bubble_sort(t_push_swap *data);
 void	adaptive(t_push_swap *data);
 void	algo(t_push_swap *data);

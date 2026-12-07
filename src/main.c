@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 02:35:21 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/07 21:02:44 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/07 21:58:09 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,6 @@ int	main(int ac, char **av)
 	data.bench_enable = 1;
 	if (data.bench_enable)
 		print_bench(&data);
-	free(data.tab_number);
-	free_stack(&data.stack_a);
-	free_stack(&data.stack_b);
+	free_all(&data);
 	return (res);
 }
