@@ -6,7 +6,7 @@
 /*   By: klenesle <klenesle@student.42lehavre.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 22:34:05 by klenesle          #+#    #+#             */
-/*   Updated: 2026/12/04 23:08:41 by klenesle         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:39:44 by klenesle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,18 +26,19 @@ static int	is_unsorted(t_list *stack)
 void	bubble_sort(t_push_swap *data)
 {
 	int	i;
-	
+
 	i = 0;
 	while (is_unsorted(data->stack_a))
 	{
 		i = 0;
 		while ((data->size - 1) > i)
 		{
-			if (*(int *)data->stack_a->content > *(int *)data->stack_a->next->content)
+			if (*(int *)data->stack_a->content
+				> *(int *)data->stack_a->next->content)
 				sa(data);
 			ra(data);
 			i++;
 		}
 		ra(data);
-	}	
+	}
 }
