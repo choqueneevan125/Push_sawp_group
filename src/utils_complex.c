@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/08 00:26:02 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/08 00:26:40 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 01:33:03 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	*create_sorted_tab(t_list *stack, int size)
 	t_list	*tmp;
 	int		i;
 
-	tab = malloc(sizeof(int)*size);
+	tab = malloc(sizeof(int) * (size));
 	if (!tab)
 		return (NULL);
 	tmp = stack;
