@@ -38,7 +38,7 @@ OBJS_BONUS = $(SRC_BONUS:.c=.o)
 
 all: $(NAME)
 
-bonus: $(NAME_BONUS)
+bonus: $(NAME) $(NAME_BONUS)
 
 $(NAME): $(LIBFT) $(FT_PRINTF) $(OBJS)
 	$(CC) $(FLAGS) $(OBJS) $(LIBFT) $(FT_PRINTF) -o $(NAME)
