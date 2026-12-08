@@ -12,7 +12,8 @@ SRC_BASE = src/swap.c \
 	  	   src/reverse_rotate.c \
 	  	   src/ft_atol.c \
 	  	   src/args_number.c \
-		   src/clean.c
+		   src/clean.c \
+		   src/error.c
 
 SRC = src/compute_disorder.c \
 	  src/fill_stack.c \
@@ -26,7 +27,6 @@ SRC = src/compute_disorder.c \
 	  src/radix.c \
 	  src/utils_complex.c \
 	  src/get_argument.c \
-	  src/error.c \
 	  $(SRC_BASE)
 
 SRC_BONUS = checker_bonus/checker_main.c \
