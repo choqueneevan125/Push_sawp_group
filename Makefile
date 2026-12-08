@@ -1,17 +1,20 @@
 NAME = push_swap
+NAME_BONUS = checker
 CC = cc
 FLAGS = -Wall -Wextra -Werror
 LIBFT = libft/libft.a
 FT_PRINTF = ft_printf/libftprintf.a
 INCLUDES = -Iinclude -Ilibft
-SRC = src/swap.c \
-	  src/rotate.c \
-	  src/push.c \
-	  src/reverse_rotate.c \
-	  src/ft_atol.c \
-	  src/args_number.c \
-	  src/compute_disorder.c \
-	  src/clean.c \
+
+SRC_BASE = src/swap.c \
+	  	   src/rotate.c \
+	  	   src/push.c \
+	  	   src/reverse_rotate.c \
+	  	   src/ft_atol.c \
+	  	   src/args_number.c \
+		   src/clean.c
+
+SRC = src/compute_disorder.c \
 	  src/fill_stack.c \
 	  src/bubble.c \
 	  src/main.c \
@@ -23,14 +26,25 @@ SRC = src/swap.c \
 	  src/radix.c \
 	  src/utils_complex.c \
 	  src/get_argument.c \
-	  src/error.c
-	  
+	  src/error.c \
+	  $(SRC_BASE)
+
+SRC_BONUS = checker_bonus/checker_main.c \
+			checker_bonus/get_next_line.c \
+			$(SRC_BASE)
+
 OBJS = $(SRC:.c=.o)
+OBJS_BONUS = $(SRC_BONUS:.c=.o)
 
 all: $(NAME)
 
+bonus: $(NAME_BONUS)
+
 $(NAME): $(LIBFT) $(FT_PRINTF) $(OBJS)
 	$(CC) $(FLAGS) $(OBJS) $(LIBFT) $(FT_PRINTF) -o $(NAME)
+
+$(NAME_BONUS): $(LIBFT) $(FT_PRINTF) $(OBJS_BONUS)
+	$(CC) $(FLAGS) $(OBJS_BONUS) $(LIBFT) $(FT_PRINTF) -o $(NAME_BONUS)
 
 %.o: %.c include/push_swap.h
 	$(CC) $(FLAGS) $(INCLUDES) -c $< -o $@
@@ -42,13 +56,13 @@ $(FT_PRINTF):
 	$(MAKE) -C ft_printf/
 
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(OBJS_BONUS)
 	$(MAKE) -C libft clean
 	$(MAKE) -C ft_printf clean
 
 fclean:
-	rm -f $(NAME)
-	rm -f $(OBJS)
+	rm -f $(NAME) $(NAME_BONUS)
+	rm -f $(OBJS) $(OBJS_BONUS)
 	$(MAKE) -C libft fclean
 	$(MAKE) -C ft_printf fclean
 
