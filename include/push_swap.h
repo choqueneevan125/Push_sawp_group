@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: klenesle <klenesle@student.42lehavre.fr    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 22:37:17 by evanchoq          #+#    #+#             */
-/*   Updated: 2026/12/08 06:58:42 by klenesle         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
+/*   Updated: 2026/12/09 00:13:25 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ typedef struct s_push_swap
 	int			bench_enable;
 	int			start;
 	int			is_strategy_check;
+	int			checker_mode;
 }	t_push_swap;
 
 void	sa(t_push_swap *data);
@@ -89,7 +90,6 @@ void	radix_sort(t_push_swap *data);
 int		parse_option(int ac, char **av, t_push_swap *data);
 int		is_not_number(char **src);
 int		ft_strcmp(char *s1, char *s2);
-int		ft_strcmp(char *s1, char *s2);
 int		has_duplicate(int *tab, int size);
 int		check_value(char **av);
 int		is_sorted(t_push_swap *data);
@@ -97,5 +97,6 @@ void	bucket_sort(t_push_swap *data);
 int		ft_sqrt(int n);
 int		normalize(t_push_swap *data);
 int		find_pos(t_list *stack, int value);
+int		sort(t_push_swap *data);
 
 #endif
