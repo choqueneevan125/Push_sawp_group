@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/20 16:00:00 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/08 05:51:39 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 06:27:32 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,6 @@ long	ft_atol(const char *str)
 		i++;
 	while (str[i])
 	{
-		if (!ft_isdigit(str[i]))
-			return (2147483648L);
 		if (nb > (LONG_MAX - (str[i] - '0')) / 10)
 			return (2147483648L);
 		nb = nb * 10 + (char_to_int(str[i]));
