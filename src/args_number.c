@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 03:17:55 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 05:36:17 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 01:16:35 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,7 @@ int	*split_to_int(char **src)
 
 	i = 0;
 	while (src[i] != NULL)
-	{
 		i++;
-	}
 	tab = malloc(sizeof(*tab) * (i));
 	if (!tab)
 		return (free_split(src, i), NULL);
