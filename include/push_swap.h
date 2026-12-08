@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/03 22:37:17 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/08 02:34:13 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 06:02:04 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ typedef struct s_push_swap
 	t_strategie	strategie;
 	int			bench_enable;
 	int			start;
+	int			is_strategy_check;
 }	t_push_swap;
 
 void	sa(t_push_swap *data);
@@ -86,5 +87,11 @@ void	print_bench(t_push_swap *data);
 int		*create_sorted_tab(t_list *stack, int size);
 void	radix(t_push_swap *data);
 int		parse_option(int ac, char **av, t_push_swap *data);
+int		is_not_number(char **src);
+int		ft_strcmp(char *s1, char *s2);
+int		ft_strcmp(char *s1, char *s2);
+int		has_duplicate(int *tab, int size);
+int		check_value(char **av);
+int		is_sorted(t_push_swap *data);
 
 #endif

@@ -21,8 +21,9 @@ SRC = src/swap.c \
 	  src/bucket.c \
 	  src/radix.c \
 	  src/utils_complex.c \
-	  src/get_argument.c
-
+	  src/get_argument.c \
+	  src/error.c
+	  
 OBJS = $(SRC:.c=.o)
 
 all: $(NAME)

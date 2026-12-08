@@ -6,40 +6,42 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/20 16:00:00 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 04:25:09 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 05:51:39 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <limits.h>
 
 static long	char_to_int(char c)
 {
 	return (c - '0');
 }
 
-long	ft_atol(const char *nptr)
+long	ft_atol(const char *str)
 {
-	long	i;
-	int		k;
-	long	res;
+	long	nb;
+	int		sign;
+	int		i;
 
+	nb = 0;
+	sign = 1;
 	i = 0;
-	k = 1;
-	res = 0;
-	while (nptr[i] >= 1 && nptr[i] <= 32)
+	if (str[i] == '-')
 	{
+		sign = -1;
 		i++;
 	}
-	if (nptr[i] == '-' || nptr[i] == '+')
+	else if (str[i] == '+')
+		i++;
+	while (str[i])
 	{
-		if (nptr[i] == '-')
-			k *= -1;
+		if (!ft_isdigit(str[i]))
+			return (2147483648L);
+		if (nb > (LONG_MAX - (str[i] - '0')) / 10)
+			return (2147483648L);
+		nb = nb * 10 + (char_to_int(str[i]));
 		i++;
 	}
-	while (nptr[i] >= '0' && nptr[i] <= '9')
-	{
-		res = res * 10 + (char_to_int(nptr[i]));
-		i++;
-	}
-	return (res * k);
+	return (nb * sign);
 }
