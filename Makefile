@@ -13,10 +13,11 @@ SRC_BASE = src/swap.c \
 	  	   src/ft_atol.c \
 	  	   src/args_number.c \
 		   src/clean.c \
-		   src/error.c
+		   src/error.c \
+		   src/get_argument.c \
+		   src/fill_stack.c
 
 SRC = src/compute_disorder.c \
-	  src/fill_stack.c \
 	  src/bubble.c \
 	  src/main.c \
 	  src/adaptive.c \
@@ -26,11 +27,11 @@ SRC = src/compute_disorder.c \
 	  src/bucket_utils.c \
 	  src/radix.c \
 	  src/utils_complex.c \
-	  src/get_argument.c \
 	  $(SRC_BASE)
 
 SRC_BONUS = checker_bonus/checker_main.c \
 			checker_bonus/get_next_line.c \
+			checker_bonus/test_check.c \
 			$(SRC_BASE)
 
 OBJS = $(SRC:.c=.o)
