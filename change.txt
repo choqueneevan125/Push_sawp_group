@@ -1,2 +1,0 @@
-main.c priorite 1
-

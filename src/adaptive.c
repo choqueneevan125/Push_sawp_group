@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   adaptive.c                                        :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/04 23:18:16 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/08 06:52:48 by evanchoq        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   adaptive.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: klenesle <klenesle@student.42lehavre.fr    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 23:18:16 by evanchoq          #+#    #+#             */
+/*   Updated: 2026/12/08 06:58:48 by klenesle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,9 @@ void	algo(t_push_swap *data)
 		if (data->strategie == SIMPLE)
 			bubble_sort(data);
 		else if (data->strategie == MEDIUM)
-			radix(data);
+			bucket_sort(data);
 		else if (data->strategie == COMPLEX)
-			radix(data);
+			radix_sort(data);
 	}
 	else
 	{

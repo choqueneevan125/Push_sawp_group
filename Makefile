@@ -19,6 +19,7 @@ SRC = src/swap.c \
 	  src/special.c \
 	  src/bench.c \
 	  src/bucket.c \
+	  src/bucket_utils.c \
 	  src/radix.c \
 	  src/utils_complex.c \
 	  src/get_argument.c \

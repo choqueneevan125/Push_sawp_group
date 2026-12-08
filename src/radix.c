@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   radix.c                                           :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/08 01:29:49 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/08 01:32:29 by evanchoq        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   radix.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: klenesle <klenesle@student.42lehavre.fr    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 01:29:49 by evanchoq          #+#    #+#             */
+/*   Updated: 2026/12/08 06:59:24 by klenesle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static int	get_index(int *sorted_tab, int size, int number)
 	return (0);
 }
 
-void	radix_sort(t_push_swap *data, int *sort_tab, int size, int bit_index)
+void	radix(t_push_swap *data, int *sort_tab, int size, int bit_index)
 {
 	int	i;
 	int	element;
@@ -63,7 +63,7 @@ void	radix_sort(t_push_swap *data, int *sort_tab, int size, int bit_index)
 		pa(data);
 }
 
-void	radix(t_push_swap *data)
+void	radix_sort(t_push_swap *data)
 {
 	int	*sorted_tab;
 	int	bit_count;
@@ -78,7 +78,7 @@ void	radix(t_push_swap *data)
 	bit_index = 0;
 	while (bit_index < bit_count)
 	{
-		radix_sort(data, sorted_tab, data->size, bit_index);
+		radix(data, sorted_tab, data->size, bit_index);
 		bit_index++;
 	}
 	free(sorted_tab);
