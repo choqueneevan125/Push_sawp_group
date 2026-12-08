@@ -6,7 +6,7 @@
 /*   By: klenesle <klenesle@student.42lehavre.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 05:27:09 by klenesle          #+#    #+#             */
-/*   Updated: 2026/12/08 06:50:58 by klenesle         ###   ########.fr       */
+/*   Updated: 2026/12/08 07:04:18 by klenesle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static int	fill_bucket(t_push_swap *data, int bucket, int width, int count)
 	return (pushed);
 }
 
-static void distribute(t_push_swap *data, int width)
+static void	distribute(t_push_swap *data, int width)
 {
 	int	bucket;
 	int	left;
@@ -50,7 +50,7 @@ static void distribute(t_push_swap *data, int width)
 static void	bring_to_top(t_push_swap *data, int pos, int len)
 {
 	int	i;
-	
+
 	i = 0;
 	if (pos <= (len / 2))
 	{
@@ -69,7 +69,7 @@ static void	bring_to_top(t_push_swap *data, int pos, int len)
 			rrb(data);
 			i--;
 		}
-	}	
+	}
 }
 
 static void	push_back(t_push_swap *data)
@@ -85,7 +85,7 @@ static void	push_back(t_push_swap *data)
 	}
 }
 
-void bucket_sort(t_push_swap *data)
+void	bucket_sort(t_push_swap *data)
 {
 	if (normalize(data))
 	{

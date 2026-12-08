@@ -6,7 +6,7 @@
 /*   By: klenesle <klenesle@student.42lehavre.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:40:03 by klenesle          #+#    #+#             */
-/*   Updated: 2026/12/08 06:50:55 by klenesle         ###   ########.fr       */
+/*   Updated: 2026/12/08 07:03:38 by klenesle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 static int	get_rank(int *tab, int size, int i)
 {
-	int j;
-	int rank;
+	int	j;
+	int	rank;
 
 	j = 0;
 	rank = 0;
@@ -54,7 +54,7 @@ int	normalize(t_push_swap *data)
 int	find_pos(t_list *stack, int value)
 {
 	int	pos;
-	
+
 	pos = 0;
 	while (stack && (*(int *)stack->content != value))
 	{
