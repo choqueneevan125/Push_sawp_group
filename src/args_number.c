@@ -6,13 +6,13 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 03:17:55 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/08 01:16:35 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 02:31:27 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-char	*arg_join(int ac, char **av)
+char	*arg_join(int ac, char **av, int start)
 {
 	int		i;
 	char	*res;
@@ -20,7 +20,7 @@ char	*arg_join(int ac, char **av)
 
 	if (ac < 2)
 		return (NULL);
-	i = 1;
+	i = start;
 	res = ft_strdup("");
 	while (i < ac)
 	{

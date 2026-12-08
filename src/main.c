@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 02:35:21 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/08 00:23:44 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 03:34:18 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,13 @@ static int	init_all(int ac, char **av, t_push_swap *data, t_operation *op)
 {
 	char	*join;
 	char	**split;
+	int		start;
 
 	init_stack(data, op);
-	join = arg_join(ac, av);
+	data->strategie = ADAPTIVE;
+	start = parse_option(ac, av, data);
+	data->start = start;
+	join = arg_join(ac, av, data->start);
 	if (!join)
 		return (1);
 	split = arg_split(join);
@@ -43,14 +47,12 @@ int	main(int ac, char **av)
 	int			res;
 
 	res = init_all(ac, av, &data, &op);
-	data.strategie = ADAPTIVE;
 	if (!res)
 	{
 		if (data.strategie == ADAPTIVE)
 			adaptive(&data);
 		algo(&data);
 	}
-	data.bench_enable = 1;
 	if (data.bench_enable)
 		print_bench(&data);
 	free_all(&data);
