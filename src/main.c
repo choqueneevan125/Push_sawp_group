@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 02:35:21 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/08 06:13:28 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 06:53:38 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,66 +19,50 @@ static void	init_stack(t_push_swap *data, t_operation *operation)
 	data->operation = operation;
 }
 
-static char	*init_all(int ac, char **av, t_push_swap *data, t_operation *op)
+static int	parse_input(int ac, char **av, t_push_swap *data)
 {
 	char	*join;
-	int		start;
+	char	**split;
+	int		n;
 
-	init_stack(data, op);
-	data->strategie = ADAPTIVE;
-	start = parse_option(ac, av, data);
-	if (start < 0)
-		return (NULL);
-	data->start = start;
+	data->start = parse_option(ac, av, data);
+	if (data->start < 0 || check_value(av))
+		return (1);
 	join = arg_join(ac, av, data->start);
 	if (!join)
-		return (NULL);
-	return (join);
-}
-
-static int	init_step_next(char *join, t_push_swap *data)
-{
-	char	**split;
-	int		i;
-
+		return (1);
 	split = arg_split(join);
 	if (!split)
 		return (1);
-	i = 0;
-	while (split[i])
-		i++;
+	n = 0;
+	while (split[n])
+		n++;
 	if (is_not_number(split))
-	{
-		free_split(split, i);
-		return (1);
-	}
-	if (fill_stack(data, split))
-		return (1);
-	return (0);
+		return (free_split(split, n), 1);
+	return (fill_stack(data, split));
 }
 
 int	main(int ac, char **av)
 {
 	t_push_swap	data;
 	t_operation	op;
-	char		*init_all_main;
-	int			init_step_next_main;
 
 	if (ac == 1)
 		return (0);
-	init_all_main = init_all(ac, av, &data, &op);
-	init_step_next_main = init_step_next(init_all_main, &data);
-	if (!init_all_main || init_step_next_main || check_value(av))
+	init_stack(&data, &op);
+	data.strategie = ADAPTIVE;
+	if (parse_input(ac, av, &data))
 	{
 		free_all(&data);
 		ft_dprintf(2, "Error\n");
 		return (1);
 	}
-	if (is_sorted(&data))
-		return (free_all(&data), 0);
-	if (data.strategie == ADAPTIVE)
-		adaptive(&data);
-	algo(&data);
+	if (!is_sorted(&data))
+	{
+		if (data.strategie == ADAPTIVE)
+			adaptive(&data);
+		algo(&data);
+	}
 	if (data.bench_enable)
 		print_bench(&data);
 	free_all(&data);
