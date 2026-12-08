@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 23:18:16 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/05 04:15:31 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/08 00:13:03 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	algo(t_push_swap *data)
 		else if (data->strategie == MEDIUM)
 			bubble_sort(data);
 		else if (data->strategie == COMPLEX)
-			bubble_sort(data);
+			radix(data);
 	}
 	else
 	{

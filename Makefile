@@ -18,7 +18,9 @@ SRC = src/swap.c \
 	  src/adaptive.c \
 	  src/special.c \
 	  src/bench.c \
-	  src/bucket.c
+	  src/bucket.c \
+	  src/radix.c \
+	  src/utils_complex.c
 
 OBJS = $(SRC:.c=.o)
 
