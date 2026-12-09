@@ -6,7 +6,7 @@
 /*   By: evanchoq <evanchoq@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/04 01:37:27 by evanchoq         #+#    #+#              */
-/*   Updated: 2026/12/04 02:35:00 by evanchoq        ###   ########.fr        */
+/*   Updated: 2026/12/09 00:51:03 by evanchoq        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ void	rra(t_push_swap *data)
 	if (!data)
 		return ;
 	reverse_rotate(&data->stack_a);
-	write(1, "rra\n", 4);
+	if (!data->checker_mode)
+		write(1, "rra\n", 4);
 	data->operation->rra++;
 	data->operation->total++;
 }
@@ -42,7 +43,8 @@ void	rrb(t_push_swap *data)
 	if (!data)
 		return ;
 	reverse_rotate(&data->stack_b);
-	write(1, "rrb\n", 4);
+	if (!data->checker_mode)
+		write(1, "rrb\n", 4);
 	data->operation->rrb++;
 	data->operation->total++;
 }
@@ -53,7 +55,8 @@ void	rrr(t_push_swap *data)
 		return ;
 	reverse_rotate(&data->stack_a);
 	reverse_rotate(&data->stack_b);
-	write(1, "rrr\n", 4);
+	if (!data->checker_mode)
+		write(1, "rrr\n", 4);
 	data->operation->rrr++;
 	data->operation->total++;
 }
